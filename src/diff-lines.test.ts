@@ -56,6 +56,17 @@ test('splitByDiff: given a finding on the renamed path itself, matches without r
   expect(outside).toEqual([]);
 });
 
+test('splitByDiff: given a rename plus a new file with the old name, the new file keeps its own entry', () => {
+  const files = [
+    { filename: 'src/renamed.ts', previous_filename: 'src/old.ts', patch: PATCH },
+    { filename: 'src/old.ts', patch: PATCH },
+  ];
+
+  const { inDiff } = splitByDiff([finding('src/old.ts', 11)], files);
+
+  expect(inDiff).toEqual([finding('src/old.ts', 11)]);
+});
+
 test('findingsSection: given no findings, returns an empty string', () => {
   expect(findingsSection([])).toBe('');
 });

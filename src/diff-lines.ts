@@ -40,7 +40,8 @@ export function splitByDiff(
   for (const f of files) {
     const entry = { target: f.filename, lines: commentableLines(f.patch) };
     byPath.set(f.filename, entry);
-    if (f.previous_filename && f.previous_filename !== f.filename) {
+    // A same-named path elsewhere in the diff (rename + new file) wins.
+    if (f.previous_filename && f.previous_filename !== f.filename && !byPath.has(f.previous_filename)) {
       byPath.set(f.previous_filename, entry);
     }
   }
