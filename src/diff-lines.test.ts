@@ -58,8 +58,8 @@ test('splitByDiff: given a finding on the renamed path itself, matches without r
 
 test('splitByDiff: given a rename plus a new file with the old name, the new file keeps its own entry', () => {
   const files = [
-    { filename: 'src/renamed.ts', previous_filename: 'src/old.ts', patch: PATCH },
     { filename: 'src/old.ts', patch: PATCH },
+    { filename: 'src/renamed.ts', previous_filename: 'src/old.ts', patch: PATCH },
   ];
 
   const { inDiff } = splitByDiff([finding('src/old.ts', 11)], files);
