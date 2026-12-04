@@ -37,6 +37,25 @@ test('splitByDiff: given findings on and off the diff, separates them', () => {
   expect(outside).toEqual([finding('src/a.ts', 30), finding('README.md', 1)]);
 });
 
+test('splitByDiff: given a finding citing a pre-rename path, resolves it to the renamed file', () => {
+  const files = [{ filename: 'src/renamed.ts', previous_filename: 'src/old.ts', patch: PATCH }];
+  const findings = [finding('src/old.ts', 11), finding('src/old.ts', 30)];
+
+  const { inDiff, outside } = splitByDiff(findings, files);
+
+  expect(inDiff).toEqual([{ ...finding('src/renamed.ts', 11), message: 'src/old.ts:11' }]);
+  expect(outside).toEqual([finding('src/old.ts', 30)]);
+});
+
+test('splitByDiff: given a finding on the renamed path itself, matches without rewriting', () => {
+  const files = [{ filename: 'src/renamed.ts', previous_filename: 'src/old.ts', patch: PATCH }];
+
+  const { inDiff, outside } = splitByDiff([finding('src/renamed.ts', 11)], files);
+
+  expect(inDiff).toEqual([finding('src/renamed.ts', 11)]);
+  expect(outside).toEqual([]);
+});
+
 test('findingsSection: given no findings, returns an empty string', () => {
   expect(findingsSection([])).toBe('');
 });

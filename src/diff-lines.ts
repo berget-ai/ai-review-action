@@ -2,6 +2,8 @@ import { formatFindingComment, type Finding } from './inline-findings.js';
 
 export interface ChangedFile {
   filename: string;
+  /** Set when the file was renamed; the path a finding may cite. */
+  previous_filename?: string;
   /** Absent for binary files and diffs GitHub considers too large. */
   patch?: string;
 }
@@ -32,11 +34,25 @@ export function splitByDiff(
   findings: Finding[],
   files: ChangedFile[],
 ): { inDiff: Finding[]; outside: Finding[] } {
-  const byFile = new Map(files.map((f) => [f.filename, commentableLines(f.patch)]));
+  // Findings may cite a pre-rename path; GitHub anchors line comments on the
+  // new path, so map the old path to the same patch and rewrite on match.
+  const byPath = new Map<string, { target: string; lines: Set<number> }>();
+  for (const f of files) {
+    const entry = { target: f.filename, lines: commentableLines(f.patch) };
+    byPath.set(f.filename, entry);
+    if (f.previous_filename && f.previous_filename !== f.filename) {
+      byPath.set(f.previous_filename, entry);
+    }
+  }
   const inDiff: Finding[] = [];
   const outside: Finding[] = [];
   for (const f of findings) {
-    (byFile.get(f.file)?.has(f.line) ? inDiff : outside).push(f);
+    const match = byPath.get(f.file);
+    if (match?.lines.has(f.line)) {
+      inDiff.push(match.target === f.file ? f : { ...f, file: match.target });
+    } else {
+      outside.push(f);
+    }
   }
   return { inDiff, outside };
 }
