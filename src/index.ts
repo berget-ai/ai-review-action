@@ -20,6 +20,13 @@ import type { ReviewConfig, InlineCommentConfig, IssueConfig, DiscussionConfig }
 
 type Octokit = ReturnType<typeof github.getOctokit>;
 
+/**
+ * Model used when the workflow does not set `model:` / `pi_model:`.
+ * Kept in one place so the fallback in getBaseInputs(), postErrorComment()
+ * (and the docs) cannot drift apart on the next model bump.
+ */
+export const DEFAULT_MODEL = 'berget/deepseek-ai/DeepSeek-V4.1-Flash-1214';
+
 async function getBaseInputs() {
   // When GitHub App credentials are provided, mint an installation token and
   // use it for all API calls. Unlike GITHUB_TOKEN (github-actions[bot]), an
@@ -40,7 +47,7 @@ async function getBaseInputs() {
   }
   if (!token) throw new Error('GITHUB_TOKEN is required');
 
-  const model = core.getInput('model') || core.getInput('pi_model') || 'berget/deepseek-ai/DeepSeek-V4.1-Flash-1214';
+  const model = core.getInput('model') || core.getInput('pi_model') || DEFAULT_MODEL;
   const apiKey = core.getInput('api_key') || '';
   const actionPath = core.getInput('action_path') || '';
   const workingDir = process.env.GITHUB_WORKSPACE ?? process.cwd();
@@ -754,7 +761,7 @@ async function postErrorComment(error: ProviderError): Promise<void> {
   const octokit = github.getOctokit(token);
   const ctx = github.context;
   const payload = github.context.payload;
-  const model = core.getInput('model') || core.getInput('pi_model') || 'berget/deepseek-ai/DeepSeek-V4.1-Flash-1214';
+  const model = core.getInput('model') || core.getInput('pi_model') || DEFAULT_MODEL;
 
   const body = [
     '## AI Review could not run',

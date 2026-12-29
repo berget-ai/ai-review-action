@@ -4,7 +4,7 @@ AI code review that keeps your code in Europe. Reviews run on [Berget AI](https:
 
 - **Inline findings** posted as line comments on the PR diff, with a structured summary
 - **Optional AI approval** — the bot can APPROVE or REQUEST_CHANGES like a human reviewer (with your own GitHub App, [see below](#optional-let-the-bot-approve-or-request-changes))
-- **Open weight models** (GLM, Kimi, Qwen, Gemma…) running on EU-sovereign infrastructure
+- **Open weight models** (DeepSeek, GLM, Kimi, Qwen, Gemma…) running on EU-sovereign infrastructure — default: `berget/deepseek-ai/DeepSeek-V4.1-Flash-1214`
 - **Free tier** — [create an API key](https://console.berget.ai) and try it on your first PR in ~5 minutes
 
 ## Using the bot
