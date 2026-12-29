@@ -40,7 +40,7 @@ async function getBaseInputs() {
   }
   if (!token) throw new Error('GITHUB_TOKEN is required');
 
-  const model = core.getInput('model') || core.getInput('pi_model') || 'berget/zai-org/GLM-5.3-Flash';
+  const model = core.getInput('model') || core.getInput('pi_model') || 'berget/deepseek-ai/DeepSeek-V4.1-Flash-1214';
   const apiKey = core.getInput('api_key') || '';
   const actionPath = core.getInput('action_path') || '';
   const workingDir = process.env.GITHUB_WORKSPACE ?? process.cwd();
@@ -754,7 +754,7 @@ async function postErrorComment(error: ProviderError): Promise<void> {
   const octokit = github.getOctokit(token);
   const ctx = github.context;
   const payload = github.context.payload;
-  const model = core.getInput('model') || core.getInput('pi_model') || 'berget/zai-org/GLM-5.3-Flash';
+  const model = core.getInput('model') || core.getInput('pi_model') || 'berget/deepseek-ai/DeepSeek-V4.1-Flash-1214';
 
   const body = [
     '## AI Review could not run',

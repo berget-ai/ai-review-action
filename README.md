@@ -192,7 +192,7 @@ jobs:
         with:
           api_key: ${{ secrets.BERGET_API_KEY }}
           # Optionally specify a different Berget model:
-          # model: 'berget/zai-org/GLM-5.3-Flash'
+          # model: 'berget/deepseek-ai/DeepSeek-V4.1-Flash-1214'
 ```
 
 The action uses the Berget API (`https://api.berget.ai/v1`) by default. No extra configuration is needed.
@@ -265,7 +265,7 @@ Thinking about moving all rendering to the edge.
 |---|---|---|
 | `api_key` | -- | API key for the model provider (e.g. your `BERGET_API_KEY`). Preferred over `pi_auth`. |
 | `pi_auth` | -- | Base64-encoded pi `auth.json`. Fallback when `api_key` is not set. |
-| `model` | `berget/zai-org/GLM-5.3-Flash` | Model in `provider/model-id` format. |
+| `model` | `berget/deepseek-ai/DeepSeek-V4.1-Flash-1214` | Model in `provider/model-id` format. |
 | `pi_model` | -- | Deprecated alias for `model`. |
 | `approve` | `false` | When `true`, post APPROVE (no blockers) or REQUEST_CHANGES (any blocker) instead of COMMENT. Requires a GitHub App — see above. |
 | `github_app_id` | -- | GitHub App ID. With `github_app_private_key`, reviews are posted as the app instead of `github-actions[bot]`. |
@@ -426,7 +426,7 @@ Once configured, the agent can use extension tools:
 - uses: berget-ai/ai-review-action@v1
   with:
     api_key: ${{ secrets.BERGET_API_KEY }}
-    model: 'berget/zai-org/GLM-5.3-Flash'
+    model: 'berget/deepseek-ai/DeepSeek-V4.1-Flash-1214'
 ```
 
 To use a completely different provider, you can also override the base URL and provider name:
