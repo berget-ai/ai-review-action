@@ -12,7 +12,7 @@ inputs:
     required: false
     default: ''
   model:
-    description: 'Model to use (provider/model format). Empty falls back to berget/zai-org/GLM-5.3-Flash.'
+    description: 'Model to use (provider/model format). Empty falls back to berget/deepseek-ai/DeepSeek-V4.1-Flash-1214.'
     required: false
     default: ''
   pi_model:
@@ -141,7 +141,7 @@ runs:
         set -euo pipefail
         mkdir -p ~/.pi/agent
         # Extract model ID from model (falls back to legacy pi_model)
-        MODEL_ID="${{ inputs.model || inputs.pi_model || 'berget/zai-org/GLM-5.3-Flash' }}"
+        MODEL_ID="${{ inputs.model || inputs.pi_model || 'berget/deepseek-ai/DeepSeek-V4.1-Flash-1214' }}"
         MODEL_ID="${MODEL_ID#*/}"
         cat > ~/.pi/agent/models.json <<JSON
         {

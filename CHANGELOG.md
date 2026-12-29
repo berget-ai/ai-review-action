@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+### Changed
+
+- Default review model changed from `berget/zai-org/GLM-5.3-Flash` to
+  `berget/deepseek-ai/DeepSeek-V4.1-Flash-1214` (single `DEFAULT_MODEL`
+  constant in `src/index.ts`; `action.yml` and README updated). Explicit
+  `model:` / `pi_model:` inputs still override it.
+
 ## v0.0.5 - 2026-03-15
 
 ### Added
